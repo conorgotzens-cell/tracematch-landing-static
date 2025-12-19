@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Primary Meta Tags -->
+    <title>Tracematch — Revenue Attribution Source of Truth | Coming Soon</title>
+    <meta name="title" content="Tracematch — Revenue Attribution Source of Truth | Coming Soon">
+    <meta name="description"
+        content="Stop guessing where your revenue comes from. Tracematch stitches GA4 sessions to HubSpot contacts, visualizes lead journeys, and finds every data gap. Join the waitlist.">
+    <meta name="keywords"
+        content="revenue attribution, GA4 HubSpot integration, marketing analytics, lead journey tracking, data quality, RevOps tools">
+    <meta name="author" content="Tracematch">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://tracematch.io/">
+    <meta property="og:title" content="Tracematch — Revenue Attribution Source of Truth">
+    <meta property="og:description"
+        content="Stop guessing where your revenue comes from. Tracematch stitches GA4 sessions to HubSpot contacts and finds every data gap.">
+    <meta property="og:image" content="https://tracematch.io/og-image.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://tracematch.io/">
+    <meta property="twitter:title" content="Tracematch — Revenue Attribution Source of Truth">
+    <meta property="twitter:description"
+        content="Stop guessing where your revenue comes from. Tracematch stitches GA4 sessions to HubSpot contacts and finds every data gap.">
+    <meta property="twitter:image" content="https://tracematch.io/og-image.png">
+
+    <!-- Canonical -->
+    <link rel="canonical" href="https://tracematch.io/">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%230B0F19' width='100' height='100' rx='20'/><circle cx='40' cy='40' r='20' fill='none' stroke='%233B82F6' stroke-width='6'/><line x1='55' y1='55' x2='75' y2='75' stroke='%23F59E0B' stroke-width='6' stroke-linecap='round'/><circle cx='75' cy='75' r='8' fill='%23F59E0B'/></svg>">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- Schema.org Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Tracematch",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "description": "Forensic analytics platform that stitches GA4 sessions to HubSpot contacts, visualizes lead journeys, and surfaces attribution mismatches.",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/PreOrder"
+        },
+        "author": {
+            "@type": "Organization",
+            "name": "Tracematch"
+        }
+    }
+    </script>
+
+    <style>
+        :root {
+            --void-navy: #0B0F19;
+            --panel-slate: #151B2B;
+            --reference-blue: #3B82F6;
+            --investigation-amber: #F59E0B;
+            --verified-emerald: #10B981;
+            --evidence-white: #F8FAFC;
+            --metadata-grey: #94A3B8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--void-navy);
+            color: var(--evidence-white);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            width: 100%;
+        }
+
+        /* Header */
+        header {
+            padding: 2rem 0;
+            border-bottom: 1px solid var(--panel-slate);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--evidence-white);
+            letter-spacing: -0.02em;
+        }
+
+        .logo-text span {
+            color: var(--reference-blue);
+        }
+
+        /* Hero */
+        .hero {
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--panel-slate);
+            color: var(--investigation-amber);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(245, 158, 11, 0.2);
+        }
+
+        h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.03em;
+        }
+
+        h1 .highlight {
+            color: var(--reference-blue);
+        }
+
+        .subtitle {
+            font-size: 1.25rem;
+            color: var(--metadata-grey);
+            max-width: 600px;
+            margin: 0 auto 3rem;
+        }
+
+        /* Form Section */
+        .form-section {
+            background: var(--panel-slate);
+            border-radius: 16px;
+            padding: 2.5rem;
+            margin-bottom: 4rem;
+            border: 1px solid rgba(59, 130, 246, 0.1);
+        }
+
+        .form-section h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-section p {
+            color: var(--metadata-grey);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* HubSpot Form Placeholder */
+        .hubspot-form-placeholder {
+            background: rgba(11, 15, 25, 0.5);
+            border: 2px dashed var(--metadata-grey);
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            color: var(--metadata-grey);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+        }
+
+        .hubspot-form-placeholder code {
+            display: block;
+            margin-top: 0.5rem;
+            color: var(--reference-blue);
+        }
+
+        /* Features */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .feature {
+            background: var(--panel-slate);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--void-navy);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .feature h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature p {
+            font-size: 0.875rem;
+            color: var(--metadata-grey);
+        }
+
+        /* Stats */
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            margin-bottom: 4rem;
+            padding: 2rem 0;
+            border-top: 1px solid var(--panel-slate);
+            border-bottom: 1px solid var(--panel-slate);
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--reference-blue);
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--metadata-grey);
+            margin-top: 0.25rem;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: auto;
+            padding: 2rem 0;
+            border-top: 1px solid var(--panel-slate);
+            text-align: center;
+        }
+
+        footer p {
+            color: var(--metadata-grey);
+            font-size: 0.875rem;
+        }
+
+        footer a {
+            color: var(--reference-blue);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Animations */
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.7;
+            }
+        }
+
+        .badge {
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            .hero {
+                padding: 2rem 0;
+            }
+
+            .form-section {
+                padding: 1.5rem;
+            }
+
+            .stats {
+                gap: 2rem;
+            }
+        }
+
+        /* Browser Window Animation */
+        .preview-section {
+            padding: 2rem 1rem;
+            margin-bottom: 5rem;
+            perspective: 1000px;
+            /* For 3D tilt effect */
+            display: flex;
+            justify-content: center;
+        }
+
+        .browser-window {
+            width: 100%;
+            max-width: 1000px;
+            background: #1d1d1f;
+            border-radius: 12px;
+            box-shadow: 0 50px 100px -20px rgba(0, 0, 0, 0.5), 0 30px 60px -30px rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+
+            /* Initial Animation State */
+            transform: rotateX(15deg) translateY(50px);
+            opacity: 0;
+            transition: all 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Animation Trigger State */
+        .browser-window.visible {
+            transform: rotateX(0deg) translateY(0);
+            opacity: 1;
+        }
+
+        .browser-toolbar {
+            height: 36px;
+            background: rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            padding: 0 12px;
+            gap: 8px;
+        }
+
+        .browser-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .browser-dot.red {
+            background: #FF5F57;
+        }
+
+        .browser-dot.yellow {
+            background: #FEBC2E;
+        }
+
+        .browser-dot.green {
+            background: #28C840;
+        }
+
+        .browser-address-bar {
+            margin-left: 12px;
+            background: rgba(0, 0, 0, 0.2);
+            height: 24px;
+            border-radius: 4px;
+            flex-grow: 1;
+            max-width: 400px;
+            margin-right: auto;
+        }
+
+        .browser-content {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-top: 1px solid rgba(0, 0, 0, 0.5);
+        }
+
+        /* Custom Form Layout */
+        .custom-hs-form {
+            max-width: 500px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 1rem;
+        }
+
+        @media (max-width: 480px) {
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+            flex: 1;
+        }
+
+        .form-message {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            text-align: center;
+            min-height: 1.5em;
+        }
+
+        .form-message.success {
+            color: var(--verified-emerald);
+        }
+
+        .form-message.error {
+            color: #EF4444;
+        }
+
+        /* HubSpot Form Styling (Reused for Custom Form) */
+        .hs-form-frame {
+            min-height: 100px;
+        }
+
+        /* Overrides for HubSpot Inputs */
+        .hs-input {
+            width: 100% !important;
+            background-color: var(--void-navy) !important;
+            border: 1px solid var(--panel-slate) !important;
+            color: var(--evidence-white) !important;
+            padding: 12px 16px !important;
+            border-radius: 6px !important;
+            font-family: 'Inter', sans-serif !important;
+            font-size: 0.95rem !important;
+            margin-bottom: 12px !important;
+            transition: border-color 0.2s ease;
+        }
+
+        .hs-input:focus {
+            border-color: var(--reference-blue) !important;
+            outline: none !important;
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2) !important;
+        }
+
+        /* Labels */
+        .hs-form label {
+            color: var(--metadata-grey) !important;
+            font-size: 0.85rem !important;
+            font-weight: 500 !important;
+            margin-bottom: 6px !important;
+            display: block !important;
+        }
+
+        /* Submit Button */
+        .hs-button {
+            background-color: var(--reference-blue) !important;
+            color: white !important;
+            border: none !important;
+            padding: 12px 24px !important;
+            border-radius: 6px !important;
+            font-family: 'Inter', sans-serif !important;
+            font-weight: 600 !important;
+            font-size: 1rem !important;
+            cursor: pointer !important;
+            width: 100% !important;
+            transition: background 0.2s;
+            text-shadow: none !important;
+            box-shadow: none !important;
+        }
+
+        .hs-button:hover {
+            background-color: #2563EB !important;
+            /* Slightly darker blue */
+        }
+
+        /* Remove default HubSpot error/field styles */
+        .hs-field-desc {
+            color: var(--metadata-grey) !important;
+            font-size: 0.8rem !important;
+        }
+
+        .hs-error-msgs {
+            list-style: none !important;
+            padding: 0 !important;
+            color: #EF4444 !important;
+            /* Red */
+            font-size: 0.8rem !important;
+            margin-top: 4px !important;
+        }
+
+        /* Hide HubSpot branding if possible/allowed */
+        .hubspot-link__container {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <a href="/" class="logo">
+                <svg class="logo-icon" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="100" height="100" rx="20" fill="#0B0F19" />
+                    <circle cx="40" cy="40" r="20" stroke="#3B82F6" stroke-width="6" fill="none" />
+                    <line x1="55" y1="55" x2="75" y2="75" stroke="#F59E0B" stroke-width="6" stroke-linecap="round" />
+                    <circle cx="75" cy="75" r="8" fill="#F59E0B" />
+                </svg>
+                <span class="logo-text">Trace<span>match</span></span>
+            </a>
+        </header>
+
+        <main>
+            <section class="hero">
+                <div class="badge">🚀 COMING Q2 2026</div>
+                <h1>Stop Guessing Where Your <span class="highlight">Revenue</span> Comes From</h1>
+                <p class="subtitle">Tracematch stitches GA4 sessions to HubSpot contacts. See every lead's journey. Find
+                    every data gap. Trust your numbers.</p>
+            </section>
+
+            <!-- Browser Window Section -->
+            <section class="preview-section" id="browser-preview">
+                <div class="browser-window">
+                    <div class="browser-toolbar">
+                        <div class="browser-dot red"></div>
+                        <div class="browser-dot yellow"></div>
+                        <div class="browser-dot green"></div>
+                        <div class="browser-address-bar"></div>
+                    </div>
+                    <img src="dashboard-preview.png" alt="Tracematch Dashboard" class="browser-content">
+                </div>
+            </section>
+
+            <section class="form-section" aria-label="Waitlist signup">
+                <h2>Join the Waitlist</h2>
+                <p>Be the first to know when we launch. Get early access and exclusive pricing.</p>
+
+                <!-- Custom HubSpot Form (API) -->
+                <form id="waitlist-form" class="custom-hs-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstname">First Name</label>
+                            <input type="text" id="firstname" name="firstname" class="hs-input" placeholder="Jane"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastname">Last Name</label>
+                            <input type="text" id="lastname" name="lastname" class="hs-input" placeholder="Doe"
+                                required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" class="hs-input" placeholder="jane@company.com"
+                            required>
+                    </div>
+                    <button type="submit" class="hs-button">Join Waitlist</button>
+                    <div id="form-message" class="form-message"></div>
+                </form>
+
+                <script>
+                    document.getElementById('waitlist-form').addEventListener('submit', function (e) {
+                        e.preventDefault();
+
+                        const formData = new FormData(this);
+                        const portalId = '244657209';
+                        const formId = '145a204f-f764-4f0a-b2f0-f59c90a16dfe';
+                        const messageEl = document.getElementById('form-message');
+                        const btn = this.querySelector('button');
+
+                        // Disable button
+                        btn.disabled = true;
+                        btn.innerHTML = 'Joining...';
+
+                        // Build JSON payload
+                        const data = {
+                            fields: [
+                                { name: 'firstname', value: formData.get('firstname') },
+                                { name: 'lastname', value: formData.get('lastname') },
+                                { name: 'email', value: formData.get('email') }
+                            ],
+                            context: {
+                                pageUri: window.location.href,
+                                pageName: document.title
+                            }
+                        };
+
+                        // Submit to HubSpot API
+                        fetch(`https://api.hsforms.com/submissions/v3/integration/submit/${portalId}/${formId}`, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify(data)
+                        })
+                            .then(response => {
+                                if (response.ok) {
+                                    messageEl.textContent = "You're on the list! Watch your inbox.";
+                                    messageEl.className = 'form-message success';
+                                    this.reset();
+                                    btn.innerHTML = 'Joined ✓';
+                                } else {
+                                    throw new Error('Submission failed');
+                                }
+                            })
+                            .catch(error => {
+                                messageEl.textContent = "Something went wrong. Please try again.";
+                                messageEl.className = 'form-message error';
+                                btn.disabled = false;
+                                btn.innerHTML = 'Join Waitlist';
+                                console.error('Error:', error);
+                            });
+                    });
+                </script>
+            </section>
+
+            <section class="features" aria-label="Key features">
+                <article class="feature">
+                    <div class="feature-icon">🔍</div>
+                    <h3>Forensic Journey Tracking</h3>
+                    <p>See every touchpoint from first click to closed deal. No black boxes.</p>
+                </article>
+                <article class="feature">
+                    <div class="feature-icon">⚠️</div>
+                    <h3>Mismatch Detection</h3>
+                    <p>Automatically find missing UTMs, unlinked sessions, and stage skips.</p>
+                </article>
+                <article class="feature">
+                    <div class="feature-icon">📊</div>
+                    <h3>Integrity Scoring</h3>
+                    <p>One score (0-100) that tells you how much you can trust your data.</p>
+                </article>
+            </section>
+
+            <section class="stats" aria-label="Platform statistics">
+                <div class="stat">
+                    <div class="stat-value">90%</div>
+                    <div class="stat-label">of marketers distrust their attribution data</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">$14k</div>
+                    <div class="stat-label">avg. unattributed revenue recovered</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">&lt;3s</div>
+                    <div class="stat-label">page load for any lead timeline</div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>© 2024 Tracematch. <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · Built by <a
+                    href="https://conorgotzens.com" target="_blank" rel="noopener">Conor Gotzens</a></p>
+        </footer>
+    </div>
+
+    <script>
+        // One-time Reveal Animation
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target); // Run once
+                }
+            });
+        }, observerOptions);
+
+        const browserWindow = document.querySelector('.browser-window');
+        if (browserWindow) observer.observe(browserWindow);
+    </script>
+</body>
+
+</html>
